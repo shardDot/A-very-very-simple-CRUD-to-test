@@ -7,7 +7,13 @@ import {
 
 export const getUsers = async (req, res) => {
   try {
-    const users = await getAllUsers()
+    const { id } = req.query
+    let users = await getAllUsers()
+
+    if (id) {
+      users = users.filter(user => user.id == id)
+    }
+
     return res.status(200).json({
       users,
     })
